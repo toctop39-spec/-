@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketFlow — Продажа цифровых товаров</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="logo">MF</div>
+      <div>
+        <h1>MarketFlow</h1>
+        <p>Маркетплейс товаров как FunPay</p>
+      </div>
+    </div>
+
+    <nav class="top-actions">
+      <button id="loginBtn" class="btn btn-secondary">Вход</button>
+      <button id="registerBtn" class="btn btn-primary">Регистрация</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="panel glass account-panel">
+      <h2>Аккаунт</h2>
+      <div class="account-card">
+        <p><span class="label">Пользователь:</span> <span id="username">Гость</span></p>
+        <p><span class="label">Баланс:</span> <span id="balance">0 ₽</span></p>
+      </div>
+
+      <div class="wallet">
+        <h3>Управление балансом</h3>
+        <div class="wallet-grid">
+          <input id="amountInput" type="number" min="1" placeholder="Сумма, ₽" />
+          <button id="depositBtn" class="btn btn-primary">Пополнить</button>
+          <button id="withdrawBtn" class="btn btn-secondary">Вывести</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass catalog-panel">
+      <div class="section-head">
+        <h2>Категории и товары</h2>
+        <select id="categoryFilter">
+          <option value="all">Все категории</option>
+          <option>Игры</option>
+          <option>Аккаунты</option>
+          <option>Валюта</option>
+          <option>Услуги</option>
+        </select>
+      </div>
+
+      <form id="productForm" class="product-form">
+        <h3>Добавить товар</h3>
+        <div class="form-grid">
+          <label>
+            Категория
+            <select id="category" required>
+              <option value="">Выберите</option>
+              <option>Игры</option>
+              <option>Аккаунты</option>
+              <option>Валюта</option>
+              <option>Услуги</option>
+            </select>
+          </label>
+
+          <label>
+            Название (до 30 символов)
+            <input id="title" maxlength="30" required placeholder="Например: 1000 монет" />
+          </label>
+
+          <label class="full">
+            Описание
+            <textarea id="description" required placeholder="Опишите товар и условия"></textarea>
+          </label>
+
+          <label>
+            Цена, ₽
+            <input id="price" type="number" min="1" required placeholder="499" />
+          </label>
+
+          <label>
+            Количество
+            <input id="quantity" type="number" min="1" required placeholder="10" />
+          </label>
+
+          <label>
+            Фото
+            <input id="photo" type="file" accept="image/*" />
+          </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Опубликовать товар</button>
+      </form>
+
+      <div id="productList" class="product-list"></div>
+    </section>
+
+    <section class="panel glass messages-panel">
+      <h2>Личные сообщения</h2>
+      <div id="messageFeed" class="message-feed">
+        <div class="bubble incoming">Здравствуйте! Товар ещё в наличии?</div>
+        <div class="bubble outgoing">Да, всё в наличии. Готов отправить сразу после оплаты.</div>
+      </div>
+      <form id="messageForm" class="message-form">
+        <input id="messageInput" maxlength="300" placeholder="Введите сообщение..." required />
+        <button class="btn btn-primary" type="submit">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h3 id="modalTitle">Вход</h3>
+        <button id="closeModal" class="icon-btn">✕</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label>Логин <input id="authLogin" required /></label>
+        <label>Пароль <input id="authPassword" type="password" required /></label>
+        <button class="btn btn-primary" type="submit">Продолжить</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
